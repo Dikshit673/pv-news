@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="120" y1="70" x2="1080" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F1E8"/>
+      <stop offset="1" stop-color="#E6E0D3"/>
+    </linearGradient>
+    <linearGradient id="landscape" x1="520" y1="300" x2="880" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9C9A8"/>
+      <stop offset="1" stop-color="#718A72"/>
+    </linearGradient>
+    <filter id="shadow" x="250" y="75" width="700" height="620" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="18"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.12 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0.16 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1200v750H0z"/>
+  <circle cx="1000" cy="135" r="205" fill="#D9C789" fill-opacity=".42"/>
+  <circle cx="192" cy="650" r="235" fill="#AEBCA4" fill-opacity=".32"/>
+  <path d="M0 546c140-72 257-57 398 2 131 55 245 62 375 7 162-68 275-63 427 18v177H0V546Z" fill="#D4D9C9"/>
+  <g filter="url(#shadow)">
+    <rect x="320" y="130" width="560" height="490" rx="8" fill="#FFFEFA"/>
+    <path d="M320 138a8 8 0 0 1 8-8h544a8 8 0 0 1 8 8v76H320v-76Z" fill="#263F37"/>
+    <text x="365" y="163" fill="#E4C978" font-family="Georgia,serif" font-size="12" letter-spacing="3">THE DAILY BRIEF</text>
+    <text x="365" y="195" fill="#FFFEFA" font-family="Georgia,serif" font-size="23">A clearer view of the world</text>
+    <rect x="365" y="243" width="470" height="204" rx="4" fill="#EAE8DC"/>
+    <circle cx="739" cy="294" r="35" fill="#D8BB68"/>
+    <path d="m365 393 113-91 74 55 85-76 198 166H365V393Z" fill="url(#landscape)"/>
+    <path d="m365 414 118-54 74 31 78-49 200 105H365v-33Z" fill="#536D5D"/>
+    <rect x="365" y="472" width="310" height="13" rx="6.5" fill="#263F37"/>
+    <rect x="365" y="498" width="426" height="8" rx="4" fill="#D9D6CB"/>
+    <rect x="365" y="516" width="390" height="8" rx="4" fill="#D9D6CB"/>
+    <rect x="365" y="534" width="250" height="8" rx="4" fill="#D9D6CB"/>
+    <rect x="365" y="567" width="84" height="22" rx="11" fill="#E9E1C7"/>
+    <text x="382" y="582" fill="#596A4E" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">WORLD NEWS</text>
+  </g>
+</svg>
