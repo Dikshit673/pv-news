@@ -1,15 +1,14 @@
 import Pagination from '@/shared/components/Pagination';
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/useAppRedux';
 import { createPaginationItems } from '@/shared/utils/createPaginationItems';
 
-import { setSavedNewsCurrentPage } from '../state/savedNewsSlice';
+import { useSavedNewsStore } from '../state/savedNewsStore';
 
 const SavedNewsPagination = () => {
-  const dispatch = useAppDispatch();
-
-  const { totalPages, currentPage, pageSize, siblings } = useAppSelector(
-    (state) => state.favourites
-  );
+  const totalPages = useSavedNewsStore((state) => state.totalPages);
+  const currentPage = useSavedNewsStore((state) => state.currentPage);
+  const pageSize = useSavedNewsStore((state) => state.pageSize);
+  const siblings = useSavedNewsStore((state) => state.siblings);
+  const setCurrentPage = useSavedNewsStore((state) => state.setCurrentPage);
 
   const paginatingArr = createPaginationItems(
     totalPages,
@@ -18,15 +17,12 @@ const SavedNewsPagination = () => {
     siblings
   );
 
-  const handlePagination = (page: number) =>
-    dispatch(setSavedNewsCurrentPage(page));
-
   return (
     <Pagination
       currentPage={currentPage}
       totalPages={totalPages}
       paginatingArray={paginatingArr}
-      handlePagination={handlePagination}
+      handlePagination={setCurrentPage}
     />
   );
 };

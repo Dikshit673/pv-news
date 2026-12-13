@@ -1,21 +1,22 @@
 import { useNavigate } from 'react-router';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
-import { saveStory } from '@/features/saved-news/state/savedNewsThunks';
+import { useSavedNewsStore } from '@/features/saved-news/state/savedNewsStore';
 import NewsCard from '@/shared/components/NewsCard';
 import LoadingSpinner from '@/shared/components/ui/LoadingSpinner';
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/useAppRedux';
 import { useToast } from '@/shared/hooks/useToast';
 import type { News } from '@/shared/types/news';
 
+import { useNewsStore } from '../state/newsStore';
 import EmptyNewsState from './EmptyNewsState';
 
 export const NewsList = () => {
-  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { showToast } = useToast();
-  const { isLoading, articles } = useAppSelector((state) => state.news);
+  const isLoading = useNewsStore((state) => state.isLoading);
+  const articles = useNewsStore((state) => state.articles);
+  const saveStory = useSavedNewsStore((state) => state.saveStory);
 
   const handleSave = async (news: News) => {
     if (!user) {
@@ -28,7 +29,7 @@ export const NewsList = () => {
     }
 
     try {
-      await dispatch(saveStory(news)).unwrap();
+      await saveStory(news);
       showToast('Story saved to your reading list.', { type: 'success' });
     } catch (error) {
       showToast(

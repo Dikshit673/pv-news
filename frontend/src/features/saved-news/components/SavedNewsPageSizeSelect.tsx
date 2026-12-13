@@ -1,12 +1,10 @@
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/useAppRedux';
-
-import { setSavedNewsPageSize } from '../state/savedNewsSlice';
+import { useSavedNewsStore } from '../state/savedNewsStore';
 
 const pageSizes = [6, 10, 15, 20];
 
 const SavedNewsPageSizeSelect = () => {
-  const dispatch = useAppDispatch();
-  const pageSize = useAppSelector((state) => state.favourites.pageSize);
+  const pageSize = useSavedNewsStore((state) => state.pageSize);
+  const setPageSize = useSavedNewsStore((state) => state.setPageSize);
 
   return (
     <label className='saved-page__page-size'>
@@ -14,7 +12,7 @@ const SavedNewsPageSizeSelect = () => {
       <select
         value={pageSize}
         onChange={(event) =>
-          dispatch(setSavedNewsPageSize(Number(event.target.value)))
+          setPageSize(Number(event.target.value))
         }
       >
         {pageSizes.map((size) => (

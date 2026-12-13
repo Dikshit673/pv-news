@@ -2,17 +2,17 @@ import { useMemo } from 'react';
 
 import NewsCard from '@/shared/components/NewsCard';
 import LoadingSpinner from '@/shared/components/ui/LoadingSpinner';
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/useAppRedux';
 import { useToast } from '@/shared/hooks/useToast';
 
-import { deleteSavedStory } from '../state/savedNewsThunks';
+import { useSavedNewsStore } from '../state/savedNewsStore';
 import EmptySavedNews from './EmptySavedNews';
 
 const SavedNewsList = () => {
-  const dispatch = useAppDispatch();
-  const { savedNews, currentPage, pageSize, isLoading } = useAppSelector(
-    (state) => state.favourites
-  );
+  const savedNews = useSavedNewsStore((state) => state.savedNews);
+  const currentPage = useSavedNewsStore((state) => state.currentPage);
+  const pageSize = useSavedNewsStore((state) => state.pageSize);
+  const isLoading = useSavedNewsStore((state) => state.isLoading);
+  const deleteSavedStory = useSavedNewsStore((state) => state.deleteSavedStory);
   const { showToast } = useToast();
   const visibleNews = useMemo(
     () => savedNews.slice((currentPage - 1) * pageSize, currentPage * pageSize),
@@ -21,7 +21,7 @@ const SavedNewsList = () => {
 
   const handleRemove = async (saveId: string) => {
     try {
-      await dispatch(deleteSavedStory(saveId)).unwrap();
+      await deleteSavedStory(saveId);
     } catch (error) {
       showToast(
         typeof error === 'string' ? error : 'Could not remove this story.'

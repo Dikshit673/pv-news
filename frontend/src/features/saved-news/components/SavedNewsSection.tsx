@@ -1,12 +1,9 @@
-import { useAppSelector } from '@/shared/hooks/useAppRedux';
-
+import { useSavedNewsStore } from '../state/savedNewsStore';
 import SavedNewsList from './SavedNewsList';
 import SavedNewsPageSizeSelect from './SavedNewsPageSizeSelect';
 
 const SavedNewsSection = () => {
-  const savedCount = useAppSelector(
-    (state) => state.favourites.savedNews.length
-  );
+  const savedCount = useSavedNewsStore((state) => state.savedNews.length);
 
   return (
     <section className='saved-page' aria-labelledby='saved-page-title'>

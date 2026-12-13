@@ -1,4 +1,3 @@
-import { createAsyncThunk } from '@reduxjs/toolkit';
 import axios, { AxiosError } from 'axios';
 
 import type { ApiErrorResponse, ApiResponse } from '@/shared/types/api';
@@ -37,26 +36,24 @@ export const No_Server_Response = {
   message: 'no response by api',
 } satisfies RejectValueType;
 
-const fetchNews = createAsyncThunk<
-  SuccessResponse,
-  FetchNewsPayload,
-  { rejectValue: RejectValueType }
->(
-  'fetchNews',
-  async ({ page, pageSize, query, category, country }, thunkAPI) => {
-    const { rejectWithValue } = thunkAPI;
-    try {
-      const apiUrl = createNewsApiUrl(page, pageSize, query, category, country);
-      const { data } = await axios.get<ApiResponse<NewsResponse>>(apiUrl);
-      return { success: true, message: data.message, ...data.data };
-    } catch (error) {
-      const err = error as AxiosError<ApiErrorResponse>;
-      const { response, code } = err;
-      if (code === 'ERR_NETWORK') return rejectWithValue(No_Network_Response);
-      if (!response) return rejectWithValue(No_Server_Response);
-      return rejectWithValue(response.data);
-    }
+const fetchNews = async ({
+  page,
+  pageSize,
+  query,
+  category,
+  country,
+}: FetchNewsPayload): Promise<SuccessResponse> => {
+  try {
+    const apiUrl = createNewsApiUrl(page, pageSize, query, category, country);
+    const { data } = await axios.get<ApiResponse<NewsResponse>>(apiUrl);
+    return { success: true, message: data.message, ...data.data };
+  } catch (error) {
+    const err = error as AxiosError<ApiErrorResponse>;
+    const { response, code } = err;
+    if (code === 'ERR_NETWORK') throw new Error(No_Network_Response.message);
+    if (!response) throw new Error(No_Server_Response.message);
+    throw new Error(response.data.message || 'something went wrong');
   }
-);
+};
 
 export default fetchNews;

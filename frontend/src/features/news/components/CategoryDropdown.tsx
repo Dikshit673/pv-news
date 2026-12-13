@@ -1,17 +1,17 @@
 import newsCategories, {
   type CategoryType,
 } from '@/shared/constants/newsCategories';
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/useAppRedux';
 
-import { setCategory, setCurrentPage } from '../state/newsSlice';
+import { useNewsStore } from '../state/newsStore';
 
 export const CategoryDropdown = () => {
-  const dispatch = useAppDispatch();
-  const { category } = useAppSelector((state) => state.news);
+  const category = useNewsStore((state) => state.category);
+  const setCategory = useNewsStore((state) => state.setCategory);
+  const setCurrentPage = useNewsStore((state) => state.setCurrentPage);
 
   const handleCategoryChange = (value: string) => {
-    dispatch(setCurrentPage(1));
-    dispatch(setCategory(value as CategoryType));
+    setCurrentPage(1);
+    setCategory(value as CategoryType);
   };
 
   return (

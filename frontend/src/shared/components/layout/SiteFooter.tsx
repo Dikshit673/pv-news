@@ -1,16 +1,16 @@
 import { Link } from 'react-router';
 
-import { setCategory, setCurrentPage } from '@/features/news/state/newsSlice';
+import { useNewsStore } from '@/features/news/state/newsStore';
 import newsCategories from '@/shared/constants/newsCategories';
-import { useAppDispatch } from '@/shared/hooks/useAppRedux';
 
 const SiteFooter = () => {
-  const dispatch = useAppDispatch();
+  const setCategory = useNewsStore((state) => state.setCategory);
+  const setCurrentPage = useNewsStore((state) => state.setCurrentPage);
   const year = new Date().getFullYear();
 
   const handleCategoryClick = (category: (typeof newsCategories)[number]) => {
-    dispatch(setCurrentPage(1));
-    dispatch(setCategory(category));
+    setCurrentPage(1);
+    setCategory(category);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

@@ -1,21 +1,19 @@
 import { useEffect } from 'react';
 
-import { useAppDispatch } from '@/shared/hooks/useAppRedux';
 import { useToast } from '@/shared/hooks/useToast';
 
 import SavedNewsPagination from './components/SavedNewsPagination';
 import SavedNewsSection from './components/SavedNewsSection';
-import { fetchSavedStories } from './state/savedNewsThunks';
+import { useSavedNewsStore } from './state/savedNewsStore';
 
 const SavedNewsPage = () => {
-  const dispatch = useAppDispatch();
+  const fetchSavedStories = useSavedNewsStore((state) => state.fetchSavedStories);
   const { showToast } = useToast();
 
   useEffect(() => {
     let isMounted = true;
 
-    void dispatch(fetchSavedStories())
-      .unwrap()
+    void fetchSavedStories()
       .catch((error: unknown) => {
         if (isMounted) {
           showToast(
@@ -27,7 +25,7 @@ const SavedNewsPage = () => {
     return () => {
       isMounted = false;
     };
-  }, [dispatch, showToast]);
+  }, [fetchSavedStories, showToast]);
 
   return (
     <>

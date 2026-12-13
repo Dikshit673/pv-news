@@ -1,12 +1,11 @@
 import { type FormEvent, useState } from 'react';
 
-import { useAppDispatch, useAppSelector } from '@/shared/hooks/useAppRedux';
-
-import { setCurrentPage, setQuery } from '../state/newsSlice';
+import { useNewsStore } from '../state/newsStore';
 
 const NewsSearchHero = () => {
-  const dispatch = useAppDispatch();
-  const { query } = useAppSelector((state) => state.news);
+  const query = useNewsStore((state) => state.query);
+  const setCurrentPage = useNewsStore((state) => state.setCurrentPage);
+  const setQuery = useNewsStore((state) => state.setQuery);
   const [searchQuery, setSearchQuery] = useState(query);
   const today = new Intl.DateTimeFormat('en', {
     weekday: 'long',
@@ -16,8 +15,8 @@ const NewsSearchHero = () => {
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    dispatch(setCurrentPage(1));
-    dispatch(setQuery(searchQuery.trim()));
+    setCurrentPage(1);
+    setQuery(searchQuery.trim());
   };
 
   return (
