@@ -5,7 +5,10 @@ import SavedStoryModel from '@/models/savedStory.model.js';
 
 import type { SavedStoryInput } from './savedStories.validation.js';
 
-export type SavedStoryResponse = Omit<SavedStoryDocument, 'userId' | 'publishedAt'> & {
+export type SavedStoryResponse = Omit<
+  SavedStoryDocument,
+  'userId' | 'publishedAt'
+> & {
   saveId: string;
   publishedAt: string;
 };
@@ -47,7 +50,8 @@ export const saveStory = async (userId: string, story: SavedStoryInput) => {
       { $setOnInsert: { ...story, userId: ownerId } },
       { new: true, upsert: true, runValidators: true }
     );
-    if (!savedStory) throw new Error('Saved story upsert returned no document.');
+    if (!savedStory)
+      throw new Error('Saved story upsert returned no document.');
     return toSavedStoryResponse(savedStory);
   } catch (error) {
     if (isDuplicateKeyError(error)) {

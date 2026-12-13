@@ -2,12 +2,7 @@ import type { ErrorRequestHandler } from 'express';
 
 import { ApiError } from '@/shared/http/apiError.js';
 
-export const errorHandler: ErrorRequestHandler = (
-  error,
-  _req,
-  res,
-  next
-) => {
+export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
   if (res.headersSent) return next(error);
 
   if (error instanceof ApiError) {

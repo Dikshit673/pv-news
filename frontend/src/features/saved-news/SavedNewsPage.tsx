@@ -19,9 +19,7 @@ const SavedNewsPage = () => {
       .catch((error: unknown) => {
         if (isMounted) {
           showToast(
-            typeof error === 'string'
-              ? error
-              : 'Could not load saved stories.'
+            typeof error === 'string' ? error : 'Could not load saved stories.'
           );
         }
       });

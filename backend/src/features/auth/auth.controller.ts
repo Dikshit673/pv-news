@@ -13,10 +13,7 @@ import {
   revokeRefreshToken,
   rotateRefreshToken,
 } from './auth.service.js';
-import {
-  REFRESH_COOKIE_NAME,
-  refreshCookieOptions,
-} from './auth.tokens.js';
+import { REFRESH_COOKIE_NAME, refreshCookieOptions } from './auth.tokens.js';
 import { parseCredentials } from './auth.validation.js';
 
 const sendSession = (
@@ -27,7 +24,9 @@ const sendSession = (
   res.cookie(REFRESH_COOKIE_NAME, session.refreshToken, refreshCookieOptions());
   const { refreshToken: _refreshToken, ...publicSession } = session;
   const message =
-    statusCode === 201 ? 'Account created successfully.' : 'Signed in successfully.';
+    statusCode === 201
+      ? 'Account created successfully.'
+      : 'Signed in successfully.';
   return sendResponse(res, statusCode, publicSession, message);
 };
 

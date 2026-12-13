@@ -18,10 +18,7 @@ import {
 } from './api/authApi';
 import { AuthContext } from './context/AuthContext';
 import type { AuthSession, AuthUser } from './types';
-import {
-  getAuthErrorMessage,
-  isUnauthorizedError,
-} from './utils/authError';
+import { getAuthErrorMessage, isUnauthorizedError } from './utils/authError';
 
 type AuthProviderProps = {
   children: ReactNode;

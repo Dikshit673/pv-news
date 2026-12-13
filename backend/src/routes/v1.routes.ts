@@ -13,11 +13,7 @@ const createV1Routes = (allowedClientOrigin: string) => {
   router.get('/health', (_req, res) =>
     sendResponse(res, 200, { status: 'ok' }, 'API is healthy.')
   );
-  router.use(
-    '/auth',
-    validateClientOrigin(allowedClientOrigin),
-    authRoutes
-  );
+  router.use('/auth', validateClientOrigin(allowedClientOrigin), authRoutes);
   router.use('/news', newsRoutes);
   router.use('/saved-stories', savedStoriesRoutes);
   router.use((_req, _res, next) => {

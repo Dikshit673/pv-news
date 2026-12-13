@@ -41,10 +41,7 @@ const NewsCard = ({
           state={{ story: news }}
           aria-label={`Read story: ${title || 'Untitled story'}`}
         >
-          <NewsImage
-            className='news-card__image'
-            src={urlToImage}
-          />
+          <NewsImage className='news-card__image' src={urlToImage} />
         </Link>
         <button
           className='news-card__action'

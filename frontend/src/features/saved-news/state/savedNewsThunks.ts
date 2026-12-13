@@ -39,7 +39,9 @@ export const saveStory = createAsyncThunk<
     const { data } = await createSavedStory(news);
     return data.data;
   } catch (error) {
-    return rejectWithValue(getErrorMessage(error, 'Could not save this story.'));
+    return rejectWithValue(
+      getErrorMessage(error, 'Could not save this story.')
+    );
   }
 });
 

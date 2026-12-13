@@ -41,10 +41,7 @@ export const createSavedStory: RequestHandler = asyncHandler(
       );
     }
 
-    const savedStory = await saveStory(
-      getUserId(req.authUserId),
-      result.data
-    );
+    const savedStory = await saveStory(getUserId(req.authUserId), result.data);
     return sendResponse(res, 200, savedStory, 'Story saved successfully.');
   }
 );

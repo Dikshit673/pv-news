@@ -2,11 +2,10 @@ import { z } from 'zod';
 
 const credentialsSchema = z.object({
   email: z
-    .string()
+    .email('Enter a valid email address.')
     .trim()
     .toLowerCase()
-    .max(254, 'Enter a valid email address.')
-    .email('Enter a valid email address.'),
+    .max(254, 'Enter a valid email address.'),
   password: z
     .string()
     .min(8, 'Password must be at least 8 characters and no more than 72 bytes.')
@@ -29,8 +28,7 @@ export const parseCredentials = (
   if (!result.success) {
     return {
       error:
-        result.error.issues[0]?.message ??
-        'Email and password are required.',
+        result.error.issues[0]?.message ?? 'Email and password are required.',
     };
   }
 

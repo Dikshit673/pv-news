@@ -87,9 +87,6 @@ const savedNewsSlice = createSlice({
 
 const { actions, reducer: savedNewsReducer } = savedNewsSlice;
 
-export const {
-  setSavedNewsCurrentPage,
-  setSavedNewsPageSize,
-} = actions;
+export const { setSavedNewsCurrentPage, setSavedNewsPageSize } = actions;
 
 export default savedNewsReducer;

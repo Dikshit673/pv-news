@@ -7,7 +7,9 @@ import { ApiError } from '@/shared/http/apiError.js';
 import { getAccessTokenSecret } from './auth.tokens.js';
 
 export const ensureDatabase: RequestHandler = (_req, _res, next) => {
-  void connectToDatabase().then(() => next()).catch(next);
+  void connectToDatabase()
+    .then(() => next())
+    .catch(next);
 };
 
 export const ensureDatabaseForRefreshCookie =

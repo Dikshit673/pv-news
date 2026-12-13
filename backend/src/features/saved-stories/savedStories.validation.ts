@@ -30,7 +30,10 @@ export const savedStorySchema = z
     title: z.string().trim().min(1).max(1000),
     description: nullableText(10000),
     url: httpUrlSchema,
-    urlToImage: z.union([httpUrlSchema, z.literal('')]).nullable().optional(),
+    urlToImage: z
+      .union([httpUrlSchema, z.literal('')])
+      .nullable()
+      .optional(),
     publishedAt: z
       .string()
       .refine((value) => !Number.isNaN(Date.parse(value)), 'Invalid date.'),

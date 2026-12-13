@@ -4,7 +4,10 @@ import type { AuthSession, AuthUser } from '../types';
 import { apiClient } from './apiClient';
 
 export const register = (email: string, password: string) =>
-  apiClient.post<ApiResponse<AuthSession>>('/auth/register', { email, password });
+  apiClient.post<ApiResponse<AuthSession>>('/auth/register', {
+    email,
+    password,
+  });
 
 export const login = (email: string, password: string) =>
   apiClient.post<ApiResponse<AuthSession>>('/auth/login', { email, password });

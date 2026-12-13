@@ -15,9 +15,7 @@ const SavedNewsSection = () => {
           <div>
             <p className='eyebrow'>Your reading list</p>
             <h1 id='saved-page-title'>Saved stories</h1>
-            <p>
-              Keep the stories you want to come back to, all in one place.
-            </p>
+            <p>Keep the stories you want to come back to, all in one place.</p>
           </div>
           <span className='saved-page__count'>
             {savedCount.toString().padStart(2, '0')} saved

@@ -159,9 +159,7 @@ const SiteNavigation = () => {
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       aria-pressed={theme === 'dark'}
       onClick={() =>
-        setTheme((currentTheme) =>
-          currentTheme === 'dark' ? 'light' : 'dark'
-        )
+        setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'))
       }
     >
       <span aria-hidden='true'>{theme === 'dark' ? '☀' : '☾'}</span>

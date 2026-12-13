@@ -28,7 +28,9 @@ const authRateLimit = rateLimit({
   legacyHeaders: false,
   skip: (req) => req.path === '/refresh' && !req.cookies?.[REFRESH_COOKIE_NAME],
   handler: (_req, _res, next) =>
-    next(new ApiError(429, 'Too many authentication attempts. Try again later.')),
+    next(
+      new ApiError(429, 'Too many authentication attempts. Try again later.')
+    ),
 });
 
 router.post(

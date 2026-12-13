@@ -15,8 +15,7 @@ const SavedNewsList = () => {
   );
   const { showToast } = useToast();
   const visibleNews = useMemo(
-    () =>
-      savedNews.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+    () => savedNews.slice((currentPage - 1) * pageSize, currentPage * pageSize),
     [savedNews, currentPage, pageSize]
   );
 

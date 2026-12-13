@@ -87,19 +87,14 @@ const StoryPage = () => {
             </time>
           </div>
         </header>
-        <NewsImage
-          className='story-page__image'
-          src={story.urlToImage}
-        />
+        <NewsImage className='story-page__image' src={story.urlToImage} />
         <div className='story-page__body'>
           <p className='story-page__excerpt'>
             {story.description ||
               'Read the complete report directly from the publisher.'}
           </p>
           <div className='story-page__visit'>
-            <p>
-              Continue reading the full report from {sourceName}.
-            </p>
+            <p>Continue reading the full report from {sourceName}.</p>
             <a
               className='button-link'
               href={articleUrl}
