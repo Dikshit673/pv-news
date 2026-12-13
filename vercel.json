@@ -3,7 +3,10 @@
   "services": {
     "backend": {
       "root": "backend",
-      "framework": "express"
+      "framework": "express",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "entrypoint": "dist/app.js"
     },
     "frontend": {
       "root": "frontend",
