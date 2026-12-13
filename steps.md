@@ -9,7 +9,7 @@ and serves both from the same domain:
   container.
 
 The root `vercel.json` builds both the API and client. The
-`server/vercel.json` file is only relevant if deploying the API directory on
+`backend/vercel.json` file is only relevant if deploying the API directory on
 its own; this guide uses the root configuration.
 
 ## 1. Prepare the database and repository

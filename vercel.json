@@ -2,11 +2,11 @@
   "version": 2,
   "builds": [
     {
-      "src": "server/src/app.ts",
+      "src": "backend/src/app.ts",
       "use": "@vercel/node"
     },
     {
-      "src": "client/package.json",
+      "src": "frontend/package.json",
       "use": "@vercel/static-build",
       "config": {
         "distDir": "dist"
@@ -16,7 +16,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "/server/src/app.ts"
+      "destination": "/backend/src/app.ts"
     },
     {
       "source": "/(.*)",

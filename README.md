@@ -25,5 +25,5 @@ For a single-project Vercel deployment, see [steps.md](./steps.md).
 
 ## Local development
 
-See [client/README.md](./client/README.md) and [server/README.md](./server/README.md)
+See [frontend/README.md](./frontend/README.md) and [backend/README.md](./backend/README.md)
 for local setup and test commands.
