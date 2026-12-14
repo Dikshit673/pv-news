@@ -1,10 +1,9 @@
-import 'dotenv/config';
-
 import { createServer } from 'node:http';
 
 import app from './app.js';
+import { env } from './config/env.js';
 
-const port = Number(process.env.PORT ?? 5585);
+const port = env.PORT || 3586;
 const server = createServer(app);
 
 if (require.main === module) {

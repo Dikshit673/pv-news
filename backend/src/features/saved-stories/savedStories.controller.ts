@@ -48,7 +48,7 @@ export const createSavedStory: RequestHandler = asyncHandler(
 
 export const removeSavedStory: RequestHandler = asyncHandler(
   async (req, res) => {
-    const parsedId = savedStoryIdSchema.safeParse(req.params.id);
+    const parsedId = savedStoryIdSchema.safeParse(req.params['id']);
     if (!parsedId.success) {
       throw new ApiError(400, 'Invalid saved story ID.');
     }

@@ -3,11 +3,13 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 
-import createRoutes from '@/routes/index.js';
 import { errorHandler } from '@/shared/middleware/errorHandler.js';
 
+import { env } from './config/env.js';
+import createRoutes from './routes/index.js';
+
 const app = express();
-const allowedClientOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+const allowedClientOrigin = env.CLIENT_URL || 'http://localhost:5173';
 
 app.use(helmet());
 app.use(

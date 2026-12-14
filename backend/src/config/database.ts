@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 
+import { env } from './env.js';
+
 let connectionPromise: Promise<typeof mongoose> | null = null;
 
 mongoose.connection.on('disconnected', () => {
@@ -9,7 +11,7 @@ mongoose.connection.on('disconnected', () => {
 export const connectToDatabase = async () => {
   if (mongoose.connection.readyState === 1) return;
 
-  const uri = process.env.MONGODB_URI;
+  const uri = env.MONGODB_URI;
   if (!uri) {
     throw new Error('MONGODB_URI is not configured.');
   }

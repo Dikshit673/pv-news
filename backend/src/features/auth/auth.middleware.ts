@@ -43,8 +43,13 @@ export const requireAuth: RequestHandler = (req, _res, next) => {
     return next(new ApiError(401, 'Authentication required.'));
   }
 
+  const accessToken = match[1];
+  if (!accessToken) {
+    return next(new ApiError(401, 'Invalid access token.'));
+  }
+
   try {
-    const payload = jwt.verify(match[1], getAccessTokenSecret(), {
+    const payload = jwt.verify(accessToken, getAccessTokenSecret(), {
       algorithms: ['HS256'],
     });
     if (typeof payload === 'string' || typeof payload.sub !== 'string') {

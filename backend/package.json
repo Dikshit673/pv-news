@@ -1,7 +1,7 @@
 {
   "name": "pv-news/api",
   "version": "1.0.0",
-  "type": "commonjs",
+  "type": "module",
   "description": "",
   "main": "dist/app.js",
   "scripts": {
@@ -38,6 +38,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "tsc-alias": "^1.9.12",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",

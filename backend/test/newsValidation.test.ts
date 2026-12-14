@@ -24,16 +24,7 @@ test('normalizes query parameters and supplies defaults', () => {
 });
 
 test('rejects invalid categories and out-of-range pagination', () => {
-  assert.equal(
-    newsQuerySchema.safeParse({ category: 'world' }).success,
-    false
-  );
-  assert.equal(
-    newsQuerySchema.safeParse({ page: '0' }).success,
-    false
-  );
-  assert.equal(
-    newsQuerySchema.safeParse({ pageSize: '101' }).success,
-    false
-  );
+  assert.equal(newsQuerySchema.safeParse({ category: 'world' }).success, false);
+  assert.equal(newsQuerySchema.safeParse({ page: '0' }).success, false);
+  assert.equal(newsQuerySchema.safeParse({ pageSize: '101' }).success, false);
 });

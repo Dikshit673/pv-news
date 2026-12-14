@@ -1,4 +1,4 @@
-import { HydratedDocument, model, Schema } from 'mongoose';
+import { type HydratedDocument, model, Schema } from 'mongoose';
 
 export interface UserDocument {
   email: string;

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import axios from 'axios';
+import axios, { type AxiosResponse } from 'axios';
 
 import app from '../src/app.js';
 
@@ -44,7 +44,7 @@ test('does not rate-limit refresh probes when the HttpOnly cookie is missing', a
       throw new Error('Test server did not start on a TCP port.');
     }
     for (let attempt = 0; attempt < 11; attempt += 1) {
-      const response = await testClient.post(
+      const response: AxiosResponse = await testClient.post(
         `http://127.0.0.1:${address.port}/api/v1/auth/refresh`
       );
       assert.equal(response.status, 401);
